@@ -15,7 +15,7 @@ const NAIROBI_SUBCOUNTIES = [
 export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user')) || null);
   const [token, setToken] = useState(() => localStorage.getItem('token') || '');
-  const [view, setView] = useState('DIRECTORY');
+  const [view, setView] = useState('ABOUT');
 
   const [fundis, setFundis] = useState([]);
   const [allFundis, setAllFundis] = useState([]);
@@ -399,8 +399,8 @@ export default function App() {
       </div>
 
       <footer className="footer">
-        <p><strong>JuaFundi</strong> — Connecting All 17 Nairobi Sub-Counties With Verified Local Artisans.</p>
-        <p style={{ marginTop: '6px', fontSize: '12px' }}>Built with React, Node.js, Express &amp; MySQL • Nairobi, Kenya</p>
+        <p><strong>JuaFundi</strong> — Connecting All Nairobi With Verified Local Artisans.</p>
+      
       </footer>
 
       {selectedFundi && (
