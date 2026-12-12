@@ -67,11 +67,8 @@ body {
 .navbar h1 {
   font-size: 26px;
   font-weight: 800;
+  color: white;
   cursor: pointer;
-}
-
-.navbar h1 span.dot {
-  color: var(--gold);
 }
 
 .nav-links {
@@ -246,12 +243,10 @@ body {
 
 /* Container & Cards */
 .container {
-  max-width: 1140px;
-  margin: 28px auto;
-  padding: 28px;
-  border-radius: 22px;
+  width: 100%;
+  margin: 28px 0;
+  padding: 28px clamp(20px, 4vw, 64px);
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(245, 158, 11, 0.16) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 

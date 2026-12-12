@@ -37,9 +37,9 @@ export function AboutPage({ onNavigate }) {
       </div>
 
       <div className="card" style={{ textAlign: 'center', padding: '36px' }}>
-        <h3>Ready to get your home repairs sorted?</h3>
+        <h3>Browse verified artisans in Nairobi</h3>
         <p style={{ color: '#475569', margin: '10px 0 20px' }}>
-          Browse verified plumbers, electricians, painters, welders, and carpenters in Buruburu, Harambee, Jericho, and South B.
+          Browse verified plumbers, electricians, painters, welders and carpenters in all of Nairobi.
         </p>
         <button className="btn btn-primary" onClick={() => onNavigate('DIRECTORY')}>
           Explore Verified Fundis
@@ -51,7 +51,7 @@ export function AboutPage({ onNavigate }) {
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', estate: 'Buruburu', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', estate: 'Westlands', message: '' });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -67,8 +67,8 @@ export function ContactPage() {
         </p>
       </div>
 
-      <div className="grid">
-        <div className="card">
+      <div className="grid" style={{ gridTemplateColumns: '1fr' }}>
+        <div className="card" style={{ order: 2 }}>
           <h3>Nairobi Support Desk</h3>
           <p style={{ color: '#475569', margin: '12px 0', lineHeight: '1.7' }}>
             <strong>Office Location:</strong> Jogoo Road / Makadara Hub, Nairobi, Kenya<br />
@@ -84,7 +84,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        <div className="card">
+        <div className="card" style={{ order: 1 }}>
           <h3>Send Us a Message</h3>
           {submitted ? (
             <div style={{ textAlign: 'center', padding: '30px 10px' }}>
@@ -92,7 +92,7 @@ export function ContactPage() {
               <p style={{ color: '#475569', marginBottom: '16px' }}>
                 Asante, <strong>{form.name}</strong>. Our Nairobi support team will reply via email or WhatsApp shortly.
               </p>
-              <button className="btn btn-primary" onClick={() => { setSubmitted(false); setForm({ name: '', email: '', estate: 'Buruburu', message: '' }); }}>
+              <button className="btn btn-primary" onClick={() => { setSubmitted(false); setForm({ name: '', email: '', estate: 'Westlands', message: '' }); }}>
                 Send Another Message
               </button>
             </div>
@@ -104,11 +104,23 @@ export function ContactPage() {
               <input type="email" required placeholder="you@example.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               <label>Your Estate</label>
               <select value={form.estate} onChange={(e) => setForm({ ...form, estate: e.target.value })}>
-                <option value="Buruburu">Buruburu</option>
-                <option value="Harambee">Harambee</option>
-                <option value="Jericho">Jericho</option>
-                <option value="South B">South B</option>
-                <option value="Other">Other Nairobi Area</option>
+                <option value="Westlands">Westlands</option>
+                <option value="Dagoretti North">Dagoretti North</option>
+                <option value="Dagoretti South">Dagoretti South</option>
+                <option value="Lang'ata">Lang'ata</option>
+                <option value="Kibra">Kibra</option>
+                <option value="Roysambu">Roysambu</option>
+                <option value="Kasarani">Kasarani</option>
+                <option value="Ruaraka">Ruaraka</option>
+                <option value="Embakasi South">Embakasi South</option>
+                <option value="Embakasi North">Embakasi North</option>
+                <option value="Embakasi Central">Embakasi Central</option>
+                <option value="Embakasi East">Embakasi East</option>
+                <option value="Embakasi West">Embakasi West</option>
+                <option value="Makadara">Makadara</option>
+                <option value="Kamukunji">Kamukunji</option>
+                <option value="Starehe">Starehe</option>
+                <option value="Mathare">Mathare</option>
               </select>
               <label>How can we help?</label>
               <textarea rows="4" required placeholder="Tell us about your inquiry..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />

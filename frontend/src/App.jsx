@@ -131,7 +131,7 @@ export default function App() {
     <div>
       <nav className="navbar">
         <h1 onClick={() => setView('DIRECTORY')}>
-          JuaFundi<span className="dot">.</span>
+          JuaFundi
         </h1>
         <div className="nav-links">
           <button className={`btn btn-outline ${view === 'DIRECTORY' ? 'active' : ''}`} onClick={() => setView('DIRECTORY')}>Find a Fundi</button>
@@ -146,8 +146,8 @@ export default function App() {
             </>
           ) : (
             <>
-              <button className="btn btn-light" onClick={() => setView('LOGIN')}>Login</button>
-              <button className="btn btn-accent" onClick={() => setView('REGISTER')}>Join / Register Worker</button>
+              <button className={`btn btn-outline ${view === 'LOGIN' ? 'active' : ''}`} onClick={() => setView('LOGIN')}>Login</button>
+              <button className="btn btn-primary" onClick={() => setView('REGISTER')}>Join / Register Worker</button>
             </>
           )}
         </div>
