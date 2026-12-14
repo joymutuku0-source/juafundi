@@ -12,7 +12,7 @@ export default function AskFundiAI() {
     setLoading(true);
     setReply('');
     try {
-      const res = await fetch('http://localhost:5000/api/ai/ask-fundi', {
+      const res = await fetch('http://localhost:8000/api/ai/ask-fundi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category, question })

@@ -1,13 +1,18 @@
 import { useState } from 'react';
+import carpentryWorkshop from './assets/carpentry-workshop.jpg';
 
 export function AboutPage({ onNavigate }) {
   return (
     <div className="fade-in">
-      <div className="hero">
+      <div className="hero about-hero">
+        <div className="about-hero-copy">
+          <span className="hero-kicker">Trusted hands. Quality work.</span>
         <h2>Building Trust in Nairobi's Jua Kali Sector</h2>
         <p>
           JuaFundi connects homeowners and businesses across Nairobi estates with ID-verified, caretaker-endorsed technicians—eliminating guesswork and surprise charges.
         </p>
+        </div>
+        <img className="about-hero-image" src={carpentryWorkshop} alt="Carpenter working in a wood workshop" />
       </div>
 
       <div className="grid">
@@ -33,6 +38,19 @@ export function AboutPage({ onNavigate }) {
           <p style={{ color: '#475569', lineHeight: '1.6' }}>
             Our Smart Fundi Assistant tells you if a minor leak is a quick DIY fix and lists the exact parts to buy at your local hardware shop.
           </p>
+        </div>
+      </div>
+
+      <div className="craftsmanship-feature card">
+        <div>
+          <span className="badge badge-avail">Crafted with skill</span>
+          <h3>Local expertise you can see</h3>
+          <p>
+            From careful repairs to detailed custom work, JuaFundi helps you find skilled artisans who take pride in every job.
+          </p>
+          <button className="btn btn-primary" onClick={() => onNavigate('DIRECTORY')}>
+            Find a Fundi Near You
+          </button>
         </div>
       </div>
 

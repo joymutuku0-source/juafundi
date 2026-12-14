@@ -82,9 +82,26 @@ def login(request):
             'id': user.id,
             'full_name': profile.full_name,
             'email': user.email,
+            'phone': profile.phone,
             'role': profile.role,
             'estate': profile.estate,
         },
+    })
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def current_profile(request):
+    profile = getattr(request.user, 'profile', None)
+    if not profile:
+        return Response({'error': 'Account profile is missing.'}, status=400)
+    return Response({
+        'id': request.user.id,
+        'full_name': profile.full_name,
+        'email': request.user.email,
+        'phone': profile.phone,
+        'role': profile.role,
+        'estate': profile.estate,
     })
 
 
@@ -207,7 +224,10 @@ def toggle_availability(request):
         return Response({'error': 'Fundi profile not found.'}, status=404)
     fundi.is_available = not fundi.is_available
     fundi.save(update_fields=['is_available'])
-    return Response({'message': 'Availability updated!'})
+    return Response({
+        'message': 'Availability updated!',
+        'is_available': fundi.is_available,
+    })
 
 
 @api_view(['POST'])
